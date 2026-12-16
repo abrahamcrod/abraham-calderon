@@ -115,8 +115,27 @@
   .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: var(--border); }
-  .timeline li { position: relative; padding-left: 3rem; min-height: 32px; }
-  .timeline li + li { margin-top: 1.5rem; }
+  .timeline > li { position: relative; padding-left: 3rem; min-height: 32px; }
+  .timeline > li + li { margin-top: 1.5rem; }
+
+  /* Roles within one company (promotion path) */
+  .roles { list-style: none; margin: 0.85rem 0 0; padding: 0; position: relative; }
+  .roles::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; background: var(--border); }
+  .roles li { position: relative; padding-left: 1.6rem; }
+  .roles li + li { margin-top: 0.9rem; }
+  .roles li::before {
+    content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); box-shadow: inset 0 0 0 2px var(--border);
+  }
+  .roles li:first-child::before { background: var(--success); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--success); }
+  .role-title { font-weight: 600; }
+  .role-meta { display: block; font-size: 0.875rem; color: var(--muted); }
+  .promo {
+    display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.4rem; vertical-align: 1px;
+    padding: 0 0.5rem; line-height: 20px; font-size: 0.75rem; font-weight: 500;
+    border: 1px solid var(--success); color: var(--success); border-radius: 2em;
+  }
+  .promo svg { width: 12px; height: 12px; fill: currentColor; }
   .badge {
     position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -305,9 +324,22 @@
           <ol class="timeline">
             <li>
               <span class="badge"><svg class="octicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.75 0h2.5C10.216 0 11 .784 11 1.75V3h3.25c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25v-8.5C0 3.784.784 3 1.75 3H5V1.75C5 .784 5.784 0 6.75 0ZM3.5 9.5a3.49 3.49 0 0 1-2-.627v4.377c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V8.873a3.49 3.49 0 0 1-2 .627Zm-1.75-5a.25.25 0 0 0-.25.25V6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V4.75a.25.25 0 0 0-.25-.25H1.75ZM9.5 3V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25V3Z"/></svg></span>
-              <span class="tl-title">Assistant Consultant to Senior Consultant</span>
-              <span class="tl-org">Steer Davies &amp; Gleave Ltd</span>
-              <span class="tl-meta">Feb 2021 – Dec 2025 · Mexico City and London</span>
+              <span class="tl-title">Steer Davies &amp; Gleave Ltd</span>
+              <span class="tl-meta">Feb 2021 – Nov 2025 · Mexico City and London</span>
+              <ol class="roles">
+                <li>
+                  <span class="role-title">Senior Consultant</span><span class="promo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"/></svg>Promoted</span>
+                  <span class="role-meta">Jan 2025 – Nov 2025 · London, UK</span>
+                </li>
+                <li>
+                  <span class="role-title">Consultant</span><span class="promo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"/></svg>Promoted</span>
+                  <span class="role-meta">Jan 2023 – Dec 2024 · London, UK</span>
+                </li>
+                <li>
+                  <span class="role-title">Assistant Consultant</span>
+                  <span class="role-meta">Feb 2021 – Dec 2022 · Mexico City, Mexico</span>
+                </li>
+              </ol>
             </li>
             <li>
               <span class="badge"><svg class="octicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.75 0h2.5C10.216 0 11 .784 11 1.75V3h3.25c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25v-8.5C0 3.784.784 3 1.75 3H5V1.75C5 .784 5.784 0 6.75 0ZM3.5 9.5a3.49 3.49 0 0 1-2-.627v4.377c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V8.873a3.49 3.49 0 0 1-2 .627Zm-1.75-5a.25.25 0 0 0-.25.25V6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V4.75a.25.25 0 0 0-.25-.25H1.75ZM9.5 3V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25V3Z"/></svg></span>
@@ -741,8 +773,8 @@
         </article>
         <article class="award">
           <span class="label">2019</span>
-          <h3>Research Methods - Secretaria de Educacion Publica de Mexico Scholarship</h3>
-          <p>Secured a £3,000 merit scholarship to conduct a research internship in transport planning at Aalto University.</p>
+          <h3>Aalto University Research Internship Scholarship</h3>
+          <p>Awarded a £3,000 merit scholarship to conduct a research internship in transport planning at Aalto University.</p>
         </article>
         <article class="award">
           <span class="label">2018</span>
